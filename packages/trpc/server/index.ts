@@ -1,10 +1,8 @@
-import { router } from "./trpc";
-
-import { healthRouter } from "./routes/health/route";
 import { authRouter } from "./routes/auth/route";
+import { publicProcedure, router } from "./trpc";
 
 export const serverRouter = router({
-  health: healthRouter,
+  health: publicProcedure.query(async () => {}),
   auth: authRouter,
 });
 
